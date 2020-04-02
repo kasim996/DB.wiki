@@ -1,7 +1,5 @@
 ## Oracle与Postgresql对比差异
 
-![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_12_1.png)
-
 > ###  一、对比清单
 | 序号 | 类型     | Oracle                                    | PG                                                      | 复杂度 | 影响范围   | 备注                  |
 |----|--------|-------------------------------------------|---------------------------------------------------------|-----|--------|---------------------|
@@ -62,6 +60,7 @@ select now()
 ,current_time
 ,localtime
 ```
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_1_1.png)
 
 - trunc与date_trunc，为day部分返回不一致
 ```sql
@@ -77,7 +76,7 @@ select to_char(now(),'YYYY-MM-DD HH:MI:SS'),to_date('2020-03-30','YYYY-MM-DD')
 ,date_trunc('month',current_date)--//返回本月的第一天
 ,date_trunc('day',current_date)--//返回本日
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_1_2.png)
 > #### 2. PG数据库无sys_guid函数解决
 ```sql
 CREATE or REPLACE FUNCTION "sys_guid"()
@@ -112,7 +111,10 @@ FROM dual
 SELECT NULL,'',coalesce(NULL,''),NULL||'',NULL||'a',''||'a',
 concat(null,'a')
 ```
-~~此处有图~~ 
+
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_3_1.png)
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_3_2.png)
+
 > #### 4. PG数值处理
 ```sql
 --Oracle
@@ -121,7 +123,9 @@ FROM dual
 --PG
 SELECT 99.0123456789,TO_NUMBER('99.0123456789','999.9999999999')
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_4_1.png)
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_4_2.png)
+
 > #### 5. PG数值四舍五入与精确截取
 ```sql
 --Oracle
@@ -146,7 +150,10 @@ to_char(0.0123456789,'999D9999999999'),--    .0123456789
 to_char(0.0123456789,'0D999999'),-- 0.012346
 to_char(trunc(0.0123456789,7),'0D9999999')--精确处理-- 0.0123456
 ```
-~~此处有图~~ 
+
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_5_1.png)
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_5_2.png)
+
 > #### 6. trim与length可兼容
 ```sql
 --Oracle
@@ -154,8 +161,7 @@ SELECT LENGTH(' aaa '),LENGTH(TRIM(' aaa ')),LTRIM(' aaa '),RTRIM(' aaa ')
 FROM dual
 --PG
 SELECT LENGTH(' aaa '),LENGTH(TRIM(' aaa ')),LTRIM(' aaa '),RTRIM(' aaa ') 
-```
-~~此处有图~~ 
+``` 
 > #### 7. decode与case when
 ```sql
 --Oracle
@@ -165,7 +171,6 @@ FROM STUDENT
 SELECT case when STUNAME = '小明' then 'true' else 'false' end 
 FROM STUDENT 
 ```
-~~此处有图~~ 
 > #### 8.REGEXP_COUNT函数解决
 ```sql
 --regexp_count
@@ -217,7 +222,8 @@ string_agg(s.stuname ,',' order by s.studate desc) as STUNAME
 FROM STUDENT s 
 GROUP BY s.AGE 
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_12_1.png)
+
 > #### 13.CONNECT BY递归树查询略有不同
 ```sql
 --Oracle
@@ -260,7 +266,10 @@ from
 where 1=1 and r.rn = 1
 order by r.id
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_13_1.png)
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_13_2.png)
+
+
 > #### 14.pivot和unpivot函数区别
 ```sql
 --Oracle
@@ -314,7 +323,10 @@ select stuname, jsonb_each(row_to_json(a)::jsonb - 'stuname'::varchar) as res fr
 select  stuname,(b.res).key as classname,(b.res).value as sum 
 from b
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_14_1.png)
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_14_2.png)
+
+
 > #### 15.游标多种写法的区别
 ```sql
 --Oracle
@@ -380,7 +392,8 @@ begin
       close c_job;
 end;
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_15_1.png)
+
 ```sql
 --PG
 --非绑定式游标
@@ -412,7 +425,8 @@ LANGUAGE plpgsql;
 
 select unbound_refcursor();
 ```
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_15_2.png)
+
 ```sql
 --PG
 --绑定式
@@ -444,7 +458,8 @@ LANGUAGE plpgsql;
 
 select cursor_demo();
 ``` 
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_15_2.png)
+
 ```sql
 --PG
 --非绑定式+with as+动态传参
@@ -497,7 +512,8 @@ LANGUAGE plpgsql;
 
 select cursor_demo2();
 ```
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_15_3.png)
+
 > #### 16.MERGE INTO的替换写法
 ```sql
 --Oracle
@@ -537,7 +553,9 @@ WHERE NOT EXISTS (
 );
 
 ```
-~~此处有图~~ 
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_16_1.png)
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/2_16_2.png)
+
 
 ---
 ## 测试脚本
@@ -572,7 +590,8 @@ CREATE TABLE STUDENTSCORE (
 )
 TABLESPACE EXAMPLE;
 ```
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/Oracle_1.png)
+
 - 插入
 ```sql
 INSERT INTO STUDENT
@@ -626,7 +645,8 @@ INSERT INTO STUDENTSCORE
 (ID, STUNAME, CLASSNAME, SCORE)
 VALUES(sys_guid(), '小云', '英语', 90);
 ```
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/Oracle_2.png)
+
 - 分页
 ```sql
 SELECT s2.*
@@ -668,7 +688,8 @@ CREATE TABLE studentscore (
 );
 
 ```
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/PG_1.png)
+
 - 插入
 ```sql
 INSERT INTO student
@@ -723,7 +744,8 @@ INSERT INTO STUDENTSCORE
 VALUES(sys_guid(), '小云', '英语', 90);
 
 ```
-~~此处有图~~
+![](https://raw.githubusercontent.com/wiki/kasim996/DB/PGImg/PG_2.png)
+
 - 分页
 ```sql
 SELECT s1.* 
@@ -732,4 +754,3 @@ WHERE 1=1
 ORDER BY s1.STUDATE DESC 
 limit 10 offset 10*0
 ```
-
