@@ -60,7 +60,7 @@ select now()
 ,current_time
 ,localtime
 ```
-~~此处有图~~ 
+
 - trunc与date_trunc，为day部分返回不一致
 ```sql
 --Oracle
